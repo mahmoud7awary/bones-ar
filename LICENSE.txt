@@ -1,0 +1,10 @@
+Upper Limb AR
+Copyright (c) 2026 Mahmoud Elhawary & Salma Elhawary. All rights reserved.
+
+The app's own code, design, text and simplified models may not be copied, changed, published, sold or used in another product without written permission from Mahmoud Elhawary & Salma Elhawary. Using the app itself is free.
+
+This does not cover the parts made by others, which keep their own terms:
+- Bones and muscles: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0, simplified and coloured.
+- MindAR, three.js and fflate: MIT License. See LICENSE-mindar.txt, LICENSE-three.txt and the other LICENSE files.
+- Fonts IBM Plex Sans and Literata: SIL Open Font License 1.1.
+- The book Anatomy I: The Upper Limb: the rights stay with the owner of the book.

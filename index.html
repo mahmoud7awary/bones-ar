@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+Upper Limb AR. Created by Mahmoud Elhawary & Salma Elhawary. Copyright (c) 2026 Mahmoud Elhawary & Salma Elhawary. All rights reserved.
+Copying, changing or republishing this app without written permission is not allowed. See LICENSE.txt.
+-->
+<html lang="en" data-book>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Mahmoud Elhawary &amp; Salma Elhawary">
+<meta name="copyright" content="Copyright 2026 Mahmoud Elhawary &amp; Salma Elhawary">
+<title>Upper Limb AR</title>
+<meta name="theme-color" content="#07355e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/controls/OrbitControls.js":"./OrbitControls.js","three/addons/renderers/CSS3DRenderer.js":"./CSS3DRenderer.js"}}</script>
+</head>
+<body>
+<main id="home">
+  <section class="hero">
+    <div class="words">
+      <h1>Anatomy of the Upper Limb in 3D</h1>
+      <p>Point the camera at a figure in the printed book, or read the book here and tap a figure. It appears in 3D, and you can turn it and zoom it with your fingers.</p>
+      <div class="starts"><button id="start" disabled>Start the camera</button><button id="read" hidden>Read the book</button></div>
+      <div id="gate" hidden>
+        <p id="install" hidden>On an iPhone, first tap Share in Safari, then Add to Home Screen. Open the app from its icon and enter your code there.</p>
+        <form id="codeForm">
+          <label for="code">Enter the code that came with your book</label>
+          <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="XXXX-XXXX">
+          <button id="unlock">Unlock</button>
+          <p id="codeSays" role="alert"></p>
+          <p>Each code works on one device. You need the internet once, for this step only.</p>
+        </form>
+      </div>
+      <p id="status" role="status">Loading the 3D models…</p>
+    </div>
+    <canvas id="heroCanvas" aria-label="3D model of the bones of the upper limb"></canvas>
+  </section>
+  <section class="pages">
+    <h2>Figures in the book</h2>
+    <p>Tap a page to see its figure in 3D without the camera.</p>
+    <div id="list"></div>
+  </section>
+  <footer>
+    <p><strong>Created by Mahmoud Elhawary &amp; Salma Elhawary. © 2026 Mahmoud Elhawary &amp; Salma Elhawary. All rights reserved.</strong></p>
+    <p>Nerves, vessels, ligaments, joint capsules, fasciae, attachment areas, planes and arrows are simplified models made for this app. They show position and course, not exact size.</p>
+    <p>Bones and muscles: BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Meshes were simplified and coloured. Image tracking: MindAR (MIT). Rendering: three.js (MIT). Fonts: IBM Plex Sans and Literata (SIL Open Font License).</p>
+  </footer>
+</main>
+
+<div id="reader" hidden>
+  <header>
+    <button id="leave">Home</button>
+    <form id="goto"><label for="number">Page</label><input id="number" inputmode="numeric" autocomplete="off"><span id="count"></span></form>
+    <button id="openContents">Contents</button>
+  </header>
+  <div id="scroll"><div id="sheets"></div></div>
+  <dialog id="contents" aria-label="Contents"><div class="top"><h2>Contents</h2><button id="closeContents">Close</button></div><ol id="toc"></ol></dialog>
+</div>
+
+<div id="stage" hidden>
+  <div id="ar"></div>
+  <canvas id="viewCanvas"></canvas>
+  <svg id="lines" aria-hidden="true"></svg>
+  <div id="labels"></div>
+  <header>
+    <button id="close">Back</button>
+    <div class="title"><strong id="tMain"></strong><span id="tSub"></span></div>
+  </header>
+  <p id="hint" role="status"></p>
+  <div class="dock">
+    <p id="motion" role="status" hidden></p>
+    <div id="note" hidden><strong id="nName"></strong><div id="nText"></div></div>
+    <div class="tools">
+      <button id="figure" hidden></button>
+      <button id="play" hidden>Pause</button>
+      <button id="flip">Other side</button>
+      <button id="toggle" aria-pressed="true">Labels</button>
+      <button id="pin" aria-pressed="false">Hold in front</button>
+      <button id="room" hidden>See it in the room</button>
+      <button id="centre" hidden>Bring it here</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
